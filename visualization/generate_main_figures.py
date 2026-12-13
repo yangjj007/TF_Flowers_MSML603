@@ -78,6 +78,10 @@ def parameter_plot():
                 means=np.array([float(r["macro_f1_mean"]) for r in rows])
                 sd=np.array([float(r["macro_f1_sd"]) for r in rows])
                 x=np.arange(3)
+                for k,row in enumerate(rows):
+                    scores=[float(r["validation_macro_f1"]) for r in trials if (r["experiment"],r["trial"])==(row["experiment"],row["trial"])]
+                    assert len(scores)==5 and np.isclose(np.mean(scores),means[k])
+                    ax.scatter(k+(.075 if offset else -.075)+np.linspace(-.045,.045,5),scores,s=6,marker=mark,color=c,alpha=.62,linewidths=0,zorder=3)
                 ax.fill_between(x,means-sd,means+sd,color=c,alpha=.105,lw=0)
                 ax.plot(x,means,color=c,ls="-" if offset else "--",lw=1.5 if offset else 1,
                         marker=mark,mfc=c if offset else "white",ms=4,label=label)
@@ -99,14 +103,43 @@ def parameter_plot():
             a.set_title(a.get_title(loc="left"),loc="left",fontsize=7.6)
             a.tick_params(colors="#495f78",pad=2)
         fig.legend(*axes[0].get_legend_handles_labels(),loc="upper left",bbox_to_anchor=(.02,1),
-                   ncol=2,title="Cross-validation     /     macro-F1",title_fontsize=8)
+                   ncol=2,title="CV macro-F1    /    small marks: folds",title_fontsize=8)
         fig.legend(*ax.get_legend_handles_labels(),loc="upper right",bbox_to_anchor=(1,1),
                    ncol=3,title="Test     /     macro-F1",title_fontsize=8,columnspacing=1.1)
+        save(fig,"Sensitivity")
+
+def learning_curves():
+    rows={(int(r["fold"]),int(r["epoch"])):r for r in epochs if r["stage"]!="refit"}
+    x=np.arange(1,16)
+    assert len(rows)==75
+    with plt.rc_context({"font.family":"DejaVu Sans","axes.titleweight":"bold"}):
+        fig,axes=plt.subplots(1,4,figsize=(7.3,2.58))
+        fig.subplots_adjust(left=.055,right=.985,top=.76,bottom=.20,wspace=.37)
+        for j,(ax,title,key) in enumerate(zip(axes,["Cross-entropy","Accuracy (%)","Macro-F1","Accuracy gap (pp)"],["loss","accuracy","macro_f1","accuracy"])):
+            style(ax,title)
+            ax.set_title(title,loc="left",fontsize=8)
+            ax.set_xticks([1,3,6,9,12,15])
+            ax.set_xlabel("Epoch")
+            ax.tick_params(colors="#495f78",pad=2)
+            ax.axvline(selected,color=ink,lw=.9,ls=":",label="Selected epoch (12)")
+            train,val=[np.array([[float(rows[f,t][k+"_"+key]) for t in x] for f in range(1,6)])*(100 if key=="accuracy" else 1) for k in ["train","validation"]]
+            series=[(train,blue,"o","--","Training"),(val,"#c75019","s","-","Validation")]
+            if j==3:
+                series=[(train-val,green,"D","-","Training minus validation")]
+                ax.axhline(0,color="#8995a1",lw=.6)
+            for a,c,m,ls,label in series:
+                y,sd=a.mean(0),a.std(0,ddof=1)
+                print(label,key,y[[0,11,14]])
+                ax.fill_between(x,y-sd,y+sd,color=c,alpha=.13,lw=0)
+                ax.plot(x,y,ls=ls,color=c,marker=m,ms=3,mew=.75,mfc="white" if ls=="--" else c,label=label)
+        h=axes[0].get_lines()
+        fig.legend(handles=[h[1],h[2],axes[3].get_lines()[-1],h[0]],ncol=4,loc="upper center",fontsize=8)
         save(fig,"F3")
 
 def main_plots():
     gallery("F1",2)
     parameter_plot()
+    learning_curves()
     fig,axes=canvas(1,3,2.15)
     dynamics(axes[0,0],"macro_f1","(a) Probe macro-F1")
     confusion(axes[0,1],3,"(b) RF / HSV")

@@ -36,7 +36,7 @@ Start TensorBoard with tensorboard --logdir results/flowers-001/resnet/tensorboa
 
 ## Paper and figures
 
-[Read the report and download the editable figures](https://github.com/yangjj007/TF_Flowers_MSML603/releases/tag/paper-v2). The eight-page report is followed by twelve supplementary pages. The [image credits](paper/Credits.txt) link the photographs to their authors and licenses. Page numbers in the standalone supplement follow the combined report.
+[Read the report and download the editable figures](https://github.com/yangjj007/TF_Flowers_MSML603/releases/tag/paper-v3). The eight-page report is followed by twelve supplementary pages. The [image credits](paper/Credits.txt) link the photographs to their authors and licenses. Page numbers in the standalone supplement follow the combined report.
 
 Extract the original H200 release archive under results/ and the TF Flowers archive under data/. The course ZIP includes the run, original TGZ and ImageNet weights. In that ZIP, start with the extraction command above. Use a fresh run ID for retraining.
 
@@ -51,3 +51,5 @@ With Python 3.12 and compatible Torch and torchvision installed, run the followi
     pdflatex main.tex
 
 The build recomputes 10,000 paired group-bootstrap samples, four PCA projections, 20 figures, 13 tables and two editable PowerPoint diagrams. PCA uses the archived development embeddings. The Overleaf bundle includes precomputed PDF graphics. Select pdfLaTeX and main.tex.
+
+Figure 3 uses the 75 fold-epoch records, excluding the 12 final refit epochs. In [the additional sensitivity plot](paper/figures/appendix/Sensitivity.pdf), small markers show five validation folds per setting, offset horizontally for visibility. Bands span one sample standard deviation.
