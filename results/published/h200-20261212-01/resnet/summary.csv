@@ -1,0 +1,2 @@
+experiment,model,features,selected_configuration,cv_macro_f1_mean,cv_macro_f1_sd,cv_accuracy_mean,cv_accuracy_sd,test_macro_f1,test_accuracy,fit_seconds,predict_seconds,development_feature_seconds,test_feature_seconds,device
+resnet18,resnet18_linear_head,imagenet_embeddings,"{""adamw_lr"": 0.001, ""batch_size"": 64, ""epochs"": 12, ""weight_decay"": 0.0001}",0.8910016487183233,0.014154254139117894,0.8918943512344718,0.013969386351094931,0.8924739581811204,0.8923705722070845,1.7562721632421017,0.0007388070225715637,5.059445142745972,1.1491545345634222,cuda

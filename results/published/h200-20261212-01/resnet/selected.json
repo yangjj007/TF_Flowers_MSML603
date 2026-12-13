@@ -1,0 +1,6 @@
+{
+  "adamw_lr": 0.001,
+  "batch_size": 64,
+  "epochs": 12,
+  "weight_decay": 0.0001
+}

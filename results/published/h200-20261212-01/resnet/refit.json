@@ -1,0 +1,7 @@
+{
+  "fit_seconds": 1.7562721632421017,
+  "predict_seconds": 0.0007388070225715637,
+  "test_count": 734,
+  "test_loss": 0.2866643965244293,
+  "train_count": 2932
+}

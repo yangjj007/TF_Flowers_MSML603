@@ -1,0 +1,6 @@
+experiment,class,precision,recall,f1,support
+majority,daisy,0.0,0.0,0.0,128
+majority,dandelion,0.2452316076294278,1.0,0.3938730853391685,180
+majority,roses,0.0,0.0,0.0,128
+majority,sunflowers,0.0,0.0,0.0,139
+majority,tulips,0.0,0.0,0.0,159

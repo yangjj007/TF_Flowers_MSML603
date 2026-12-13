@@ -1,0 +1,182 @@
+{
+  "environment": {
+    "code_commit": "62f2a7df238b78d9d390210dd25885f32da98c28",
+    "logical_cpus": 192,
+    "machine": "x86_64",
+    "packages": {
+      "Pillow": "11.2.1",
+      "numpy": "1.26.4",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.15.3",
+      "tensorboard": "2.16.2",
+      "torch": "2.8.0a0+5228986c39.nv25.6",
+      "torchvision": "0.22.0a0+95f10a4e"
+    },
+    "python": "3.12.3",
+    "source_sha256": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "__main__.py": "e00323c8cd30ea98711c0bd82314eeae6e8d35faaca578fd128eafe9ed98ae98",
+      "classic.py": "5a0d7744eaae9856a2eeb07636d011d5b58ac2fe6bcca2397a3f440cea360a97",
+      "common.py": "2432a17c0c649956a88731cacdb5771068ad7d0d5e2a5774ef85f37db95d3f95",
+      "data.py": "5dc19666c0b052874c25fd43b93327b040563cd7d51ec42e8a9a4665854727ac",
+      "evaluation.py": "a3da5348cc9bec0f83d062254988920fb0f66bec652c3c0c55793534c48a3a07",
+      "publication.py": "8b97a3d935cfc8eb6b52478293f3f2aa3c1d02d94e6e60fb233b3f61eda602fa",
+      "resnet.py": "b86f40b20dcd0e73bb45c4b9d33df686869c686c94ec98848f90af87e953623b"
+    },
+    "system": "Linux"
+  },
+  "experiment_specs": [
+    [
+      "majority",
+      "majority_only",
+      [
+        {
+          "strategy": "most_frequent"
+        }
+      ]
+    ],
+    [
+      "logistic",
+      "hsv",
+      [
+        {
+          "C": 0.1,
+          "max_iter": 2000
+        },
+        {
+          "C": 1.0,
+          "max_iter": 2000
+        },
+        {
+          "C": 10.0,
+          "max_iter": 2000
+        }
+      ]
+    ],
+    [
+      "rbf_svm",
+      "hsv",
+      [
+        {
+          "C": 0.1,
+          "gamma": "scale",
+          "kernel": "rbf"
+        },
+        {
+          "C": 1.0,
+          "gamma": "scale",
+          "kernel": "rbf"
+        },
+        {
+          "C": 10.0,
+          "gamma": "scale",
+          "kernel": "rbf"
+        }
+      ]
+    ],
+    [
+      "random_forest",
+      "hsv",
+      [
+        {
+          "max_depth": 5,
+          "min_samples_leaf": 1,
+          "n_estimators": 200
+        },
+        {
+          "max_depth": 10,
+          "min_samples_leaf": 1,
+          "n_estimators": 200
+        },
+        {
+          "max_depth": null,
+          "min_samples_leaf": 1,
+          "n_estimators": 200
+        }
+      ]
+    ],
+    [
+      "logistic",
+      "hsv_hog",
+      [
+        {
+          "C": 0.1,
+          "max_iter": 2000
+        },
+        {
+          "C": 1.0,
+          "max_iter": 2000
+        },
+        {
+          "C": 10.0,
+          "max_iter": 2000
+        }
+      ]
+    ],
+    [
+      "rbf_svm",
+      "hsv_hog",
+      [
+        {
+          "C": 0.1,
+          "gamma": "scale",
+          "kernel": "rbf"
+        },
+        {
+          "C": 1.0,
+          "gamma": "scale",
+          "kernel": "rbf"
+        },
+        {
+          "C": 10.0,
+          "gamma": "scale",
+          "kernel": "rbf"
+        }
+      ]
+    ],
+    [
+      "random_forest",
+      "hsv_hog",
+      [
+        {
+          "max_depth": 5,
+          "min_samples_leaf": 1,
+          "n_estimators": 200
+        },
+        {
+          "max_depth": 10,
+          "min_samples_leaf": 1,
+          "n_estimators": 200
+        },
+        {
+          "max_depth": null,
+          "min_samples_leaf": 1,
+          "n_estimators": 200
+        }
+      ]
+    ]
+  ],
+  "feature_spec": {
+    "hog_cells_per_block": [
+      2,
+      2
+    ],
+    "hog_dimension": 1764,
+    "hog_normalization": "L2-Hys",
+    "hog_orientations": 9,
+    "hog_pixels_per_cell": [
+      16,
+      16
+    ],
+    "hsv_bins_per_channel": 16,
+    "hsv_dimension": 48,
+    "resize": [
+      128,
+      128
+    ]
+  },
+  "mode": "standard",
+  "seed": 42,
+  "worker_threads": 4
+}

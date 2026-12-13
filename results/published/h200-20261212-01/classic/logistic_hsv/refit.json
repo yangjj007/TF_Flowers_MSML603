@@ -1,0 +1,10 @@
+{
+  "fit_seconds": 0.03966675139963627,
+  "iterations": [
+    41
+  ],
+  "predict_seconds": 0.0007234290242195129,
+  "test_count": 734,
+  "train_count": 2932,
+  "warnings": []
+}

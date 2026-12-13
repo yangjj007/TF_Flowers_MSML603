@@ -1,0 +1,33 @@
+{
+  "logistic_hsv": {
+    "C": 10.0,
+    "max_iter": 2000
+  },
+  "logistic_hsv_hog": {
+    "C": 0.1,
+    "max_iter": 2000
+  },
+  "majority": {
+    "strategy": "most_frequent"
+  },
+  "random_forest_hsv": {
+    "max_depth": null,
+    "min_samples_leaf": 1,
+    "n_estimators": 200
+  },
+  "random_forest_hsv_hog": {
+    "max_depth": 10,
+    "min_samples_leaf": 1,
+    "n_estimators": 200
+  },
+  "rbf_svm_hsv": {
+    "C": 10.0,
+    "gamma": "scale",
+    "kernel": "rbf"
+  },
+  "rbf_svm_hsv_hog": {
+    "C": 10.0,
+    "gamma": "scale",
+    "kernel": "rbf"
+  }
+}

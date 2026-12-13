@@ -1,0 +1,48 @@
+{
+  "adamw_lr": 0.001,
+  "backbone_training": false,
+  "batch_size": 64,
+  "cuda_device_name": "NVIDIA H200",
+  "cuda_runtime": "12.9",
+  "device": "cuda",
+  "environment": {
+    "code_commit": "62f2a7df238b78d9d390210dd25885f32da98c28",
+    "logical_cpus": 192,
+    "machine": "x86_64",
+    "packages": {
+      "Pillow": "11.2.1",
+      "numpy": "1.26.4",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.15.3",
+      "tensorboard": "2.16.2",
+      "torch": "2.8.0a0+5228986c39.nv25.6",
+      "torchvision": "0.22.0a0+95f10a4e"
+    },
+    "python": "3.12.3",
+    "source_sha256": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "__main__.py": "e00323c8cd30ea98711c0bd82314eeae6e8d35faaca578fd128eafe9ed98ae98",
+      "classic.py": "5a0d7744eaae9856a2eeb07636d011d5b58ac2fe6bcca2397a3f440cea360a97",
+      "common.py": "2432a17c0c649956a88731cacdb5771068ad7d0d5e2a5774ef85f37db95d3f95",
+      "data.py": "5dc19666c0b052874c25fd43b93327b040563cd7d51ec42e8a9a4665854727ac",
+      "evaluation.py": "a3da5348cc9bec0f83d062254988920fb0f66bec652c3c0c55793534c48a3a07",
+      "publication.py": "8b97a3d935cfc8eb6b52478293f3f2aa3c1d02d94e6e60fb233b3f61eda602fa",
+      "resnet.py": "b86f40b20dcd0e73bb45c4b9d33df686869c686c94ec98848f90af87e953623b"
+    },
+    "system": "Linux"
+  },
+  "feature_dimension": 512,
+  "folds": 5,
+  "input_transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+  "max_epochs": 15,
+  "mode": "standard",
+  "pretrained": true,
+  "seed": 42,
+  "trainable_backbone_parameters": 0,
+  "trainable_head_parameters": 2565,
+  "weight_decay": 0.0001,
+  "weight_source": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+  "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "worker_threads": 4
+}
