@@ -147,6 +147,7 @@ def package_course(project, dataset, target):
         project / "requirements.txt",
         *sorted((project / "flowers").glob("*.py")),
         *sorted((project / "tests").glob("*.py")),
+        *sorted((project / "scripts").glob("*.sh")),
     ]
     with ZipFile(draft, "w", compression=ZIP_DEFLATED) as bundle:
         for source in sources:
