@@ -36,7 +36,7 @@ Start TensorBoard with tensorboard --logdir results/flowers-001/resnet/tensorboa
 
 ## Paper and figures
 
-[Read the report and download the editable figures](https://github.com/yangjj007/TF_Flowers_MSML603/releases/tag/paper-v1). The eight-page report is followed by twelve supplementary pages. The [image credits](paper/Credits.txt) link the photographs to their authors and licenses. Page numbers in the standalone supplement follow the combined report.
+[Read the report and download the editable figures](https://github.com/yangjj007/TF_Flowers_MSML603/releases/tag/paper-v2). The eight-page report is followed by twelve supplementary pages. The [image credits](paper/Credits.txt) link the photographs to their authors and licenses. Page numbers in the standalone supplement follow the combined report.
 
 Extract the original H200 release archive under results/ and the TF Flowers archive under data/. The course ZIP includes the run, original TGZ and ImageNet weights. In that ZIP, start with the extraction command above. Use a fresh run ID for retraining.
 

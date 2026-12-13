@@ -1,5 +1,5 @@
 \clearpage
-\pic{F2}{1}{6.25}{\textbf{Two routes to five-class predictions.} The upper branch uses normalized HSV histograms alone or concatenated with HOG. The lower branch caches frozen ImageNet features. Each branch selects its configuration on the same development folds. A majority rule supplies a reference score.}
+\pic{F2}{1}{7.8}{\textbf{From photographs to predictions.} Four development examples per class illustrate the shared input. The middle column follows a daisy and a rose through two feature pipelines. Each blue map averages channels after a frozen residual stage. The right column compares test macro-F1 on the same 734 photographs.}
 \tbl{T1}{\textbf{Photographs by class.} Development and test counts follow cleaning. The five validation folds partition the development row.}
 \subsection{Handcrafted Feature Representations}
 We resize each image to $128\times128$ pixels and compute a 16-bin histogram for each of hue, saturation and value. The three normalized histograms yield a 48-dimensional vector $h$. A second descriptor concatenates $h$ with the 1,764-dimensional HOG vector $g$ from the grayscale image. The resulting $[h;g]$ preserves local edge information but also encodes background structure. Appendix~\ref{features} visualizes each transformation.

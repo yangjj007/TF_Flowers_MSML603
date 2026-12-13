@@ -67,22 +67,46 @@ def sensitivity(ax,i,metric,title):
     ax.set_xlabel("Tree depth" if i==3 else "C")
     ax.margins(x=.18)
 
+def parameter_plot():
+    with plt.rc_context({"font.family":"DejaVu Sans","font.size":8,"axes.titleweight":"bold"}):
+        fig,axes=plt.subplots(1,4,figsize=(7.25,2.67))
+        fig.subplots_adjust(left=.056,right=.984,top=.73,bottom=.22,wspace=.38)
+        for i,ax in enumerate(axes[:3],1):
+            style(ax,["","Logistic regression","RBF SVM","Random forest"][i])
+            for offset,c,label,mark in [(0,"#2375b6","HSV","o"),(3,"#c45118","HSV + HOG","s")]:
+                rows=[r for r in grid if r["experiment"]==summary[i+offset]["experiment"]]
+                means=np.array([float(r["macro_f1_mean"]) for r in rows])
+                sd=np.array([float(r["macro_f1_sd"]) for r in rows])
+                x=np.arange(3)
+                ax.fill_between(x,means-sd,means+sd,color=c,alpha=.105,lw=0)
+                ax.plot(x,means,color=c,ls="-" if offset else "--",lw=1.5 if offset else 1,
+                        marker=mark,mfc=c if offset else "white",ms=4,label=label)
+            ax.set_xticks(range(3),["5","10","Full"] if i==3 else ["0.1","1","10"])
+            ax.set_xlabel("Max. depth" if i==3 else "Penalty C")
+            ax.set_xlim(-.17,2.17)
+            ax.locator_params(axis="y",nbins=5)
+        ax=axes[3]
+        style(ax,"Held-out test")
+        for i in range(1,4):
+            y=values("test_macro_f1")[[i,i+3]]
+            ax.plot([0,1],y,color=["","#8064a4","#19897c","#3c5476"][i],marker=["","D","^","v"][i],
+                    lw=1.2,ms=4,label=["","LR","SVM","RF"][i])
+        ax.set_xticks([0,1],["HSV","Both"])
+        ax.set_xlim(-.22,1.22)
+        ax.set_xlabel("Features")
+        ax.set_ylim(.415,.57)
+        for a in axes:
+            a.set_title(a.get_title(loc="left"),loc="left",fontsize=7.6)
+            a.tick_params(colors="#495f78",pad=2)
+        fig.legend(*axes[0].get_legend_handles_labels(),loc="upper left",bbox_to_anchor=(.02,1),
+                   ncol=2,title="Cross-validation     /     macro-F1",title_fontsize=8)
+        fig.legend(*ax.get_legend_handles_labels(),loc="upper right",bbox_to_anchor=(1,1),
+                   ncol=3,title="Test     /     macro-F1",title_fontsize=8,columnspacing=1.1)
+        save(fig,"F3")
+
 def main_plots():
     gallery("F1",2)
-    fig,axes=canvas(2,2,3.35)
-    ax=axes[0,0]
-    style(ax,"(a) Held-out macro-F1")
-    for j in range(3):
-        scores=values("test_macro_f1")[[j+1,j+4]]
-        ax.plot(scores,[j,j],color="#9ba3ac",lw=2)
-        for k,c in enumerate([blue,orange]):
-            ax.scatter(scores[k],j,c=c,marker=["o","s"][k],zorder=4)
-    ax.set_yticks(range(3),["LR","SVM","RF"])
-    ax.set_ylim(-.5,2.5)
-    for i,ax in enumerate(axes.flat[1:],1):
-        sensitivity(ax,i,"macro_f1",["","(b) Logistic regression","(c) RBF SVM","(d) Random forest"][i])
-    axes[0,1].legend(ncol=2,loc="lower right")
-    save(fig,"F3")
+    parameter_plot()
     fig,axes=canvas(1,3,2.15)
     dynamics(axes[0,0],"macro_f1","(a) Probe macro-F1")
     confusion(axes[0,1],3,"(b) RF / HSV")
@@ -132,7 +156,8 @@ def image_plots():
     save(fig,"S15")
     lines=(data/"LICENSE.txt").read_text(encoding="utf8").splitlines()
     lookup={line.split()[0]:line for line in lines if ".jpg " in line}
-    note("F2",dev[12])
+    for row in framework_rows():
+        note("F2",row)
     with (paper/"Credits.txt").open("w",encoding="utf8") as out:
         print("TF Flowers photographs, CC BY 2.0 https://creativecommons.org/licenses/by/2.0/\nImages resized, cropped or converted to feature views. Figure order is recorded below.",file=out)
         for key,idx,path in credits:

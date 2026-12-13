@@ -30,3 +30,6 @@ def style(ax,title):
     ax.set_title(title,loc="left",pad=5)
     ax.grid(axis="y",color="#dce1e7",lw=.55)
     ax.set_axisbelow(True)
+
+def framework_rows():
+    return [row for j in range(5) for row in [[r for r in dev if int(r['label_id'])==j][k] for k in (12,67,170,252)]]

@@ -46,7 +46,24 @@ for i,name in enumerate(names):
     full.append([name,pm(np.mean(train),np.std(train,ddof=1)),*val,*hold])
     d,t,f,p=[float(r[k]) for k in ["development_feature_seconds","test_feature_seconds","fit_seconds","predict_seconds"]]
     cost.append([name,f"{d:.2f}",f"{t:.2f}",f"{f:.4f}",f"{p*1000:.2f}",f"{p*1e6/734:.2f}"])
-table("T2","Method|CV Acc.|CV F1|Test Acc.|Test F1",main)
+# Set means and fold dispersion in separate, aligned typographic layers.
+citations=["sklearn","cox","svm","rf","cox","svm","rf","res"]
+with (paper/"tables/T2.tex").open("w",encoding="utf8") as out:
+    print(r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccccc@{}}\toprule",file=out)
+    print(r"Method & Features & \multicolumn{2}{c}{Five-fold validation} & \multicolumn{2}{c}{Independent test}\\",file=out)
+    print(r"\cmidrule(lr){3-4}\cmidrule(lr){5-6} & & Accuracy & Macro-F1 & Accuracy & Macro-F1\\\midrule",file=out)
+    for i in [0,1,4,2,5,3,6,7]:
+        if i in [1,7]: print(r"\midrule",file=out)
+        if i in [2,3]: print(r"\addlinespace[3pt]",file=out)
+        method=names[i].split(" / ")[0]
+        feature="---" if i==0 else ("ImageNet" if i==7 else ("HSV" if i<4 else "HSV + HOG"))
+        label=method+r" {\scriptsize\citep{"+citations[i]+"}}"
+        cv=[]
+        for field in main[i][1:3]:
+            mean,sd=field.split(r"$\pm$")
+            cv.append(mean+r"\,{\scriptsize\color{black!65}("+sd+")}")
+        print(" & ".join([label,feature,*cv,*main[i][3:]])+r"\\",file=out)
+    print(r"\bottomrule\end{tabular*}",file=out)
 table("S7","Method|Train Acc.|CV Acc.|CV F1|Test Acc.|Test F1",full)
 table("T3","Method|Dev. features (s)|Refit (s)|Predict (ms)",[[a,b,d,e] for a,b,c,d,e,f in cost])
 table("S9",r"Method|Dev. (s)|Test (s)|Fit (s)|Pred. (ms)|$\mu$s/image",cost)
