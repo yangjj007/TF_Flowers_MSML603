@@ -1,4 +1,5 @@
-\clearpage
+\begingroup\setlength{\parskip}{7pt}
+
 \pic{F1}{1}{5.1}{\textbf{Five categories under changing visual conditions.} The daisy column moves from a field to a single flower center. The two roses differ in color and scale, while yellow recurs across classes. Images are development examples from TF Flowers. See the \credits.}
 \section{Related Work}
 \paragraph{Handcrafted visual representations.}
@@ -12,3 +13,5 @@ ImageNet provides supervision across a broad set of visual categories \citep{ima
 \section{Methodology}
 \subsection{Dataset and Preprocessing}
 TF Flowers supplies 3,670 RGB photographs of variable dimensions. The collection includes gardens, close-ups and arrangements. It offers a manageable setting in which color and shape cues can disagree. We retain the original five labels. We exclude two redundant copies and two identical images with conflicting labels. Appendix~\ref{data} documents the exclusions and the 20 groups of potential near duplicates.
+
+\par\endgroup

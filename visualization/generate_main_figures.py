@@ -78,10 +78,6 @@ def parameter_plot():
                 means=np.array([float(r["macro_f1_mean"]) for r in rows])
                 sd=np.array([float(r["macro_f1_sd"]) for r in rows])
                 x=np.arange(3)
-                for k,row in enumerate(rows):
-                    scores=[float(r["validation_macro_f1"]) for r in trials if (r["experiment"],r["trial"])==(row["experiment"],row["trial"])]
-                    assert len(scores)==5 and np.isclose(np.mean(scores),means[k])
-                    ax.scatter(k+(.075 if offset else -.075)+np.linspace(-.045,.045,5),scores,s=6,marker=mark,color=c,alpha=.62,linewidths=0,zorder=3)
                 ax.fill_between(x,means-sd,means+sd,color=c,alpha=.105,lw=0)
                 ax.plot(x,means,color=c,ls="-" if offset else "--",lw=1.5 if offset else 1,
                         marker=mark,mfc=c if offset else "white",ms=4,label=label)
@@ -103,7 +99,7 @@ def parameter_plot():
             a.set_title(a.get_title(loc="left"),loc="left",fontsize=7.6)
             a.tick_params(colors="#495f78",pad=2)
         fig.legend(*axes[0].get_legend_handles_labels(),loc="upper left",bbox_to_anchor=(.02,1),
-                   ncol=2,title="CV macro-F1    /    small marks: folds",title_fontsize=8)
+                   ncol=2,title="Cross-validation     /     macro-F1",title_fontsize=8)
         fig.legend(*ax.get_legend_handles_labels(),loc="upper right",bbox_to_anchor=(1,1),
                    ncol=3,title="Test     /     macro-F1",title_fontsize=8,columnspacing=1.1)
         save(fig,"Sensitivity")

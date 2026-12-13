@@ -1,4 +1,4 @@
-\clearpage
+
 \section{Experiments}
 \subsection{Experimental Setup}
 \paragraph{Partitions and selection.}
@@ -14,7 +14,7 @@ We use scikit-image and scikit-learn for the handcrafted pipelines \citep{ski,sk
 The ranking changes with the feature representation. With HSV, RF leads the SVM by 4.91 macro-F1 points on the test set. With both descriptors, the SVM leads RF by 3.95 points. The two strongest handcrafted pipelines are close. The HSV forest correctly classifies 409 images, only three more than the combined SVM.
 
 The probe correctly classifies 655 images. The resulting 33.52 percentage point accuracy gap over the HSV forest corresponds to 246 additional correct decisions. Its macro-F1 advantage is 0.3412, with a paired 95\% bootstrap interval of $[0.3017,0.3810]$ (Appendix~\ref{uncertainty}).
-\clearpage
+
 \subsection{Feature Ablation}
 Adding HOG changes test macro-F1 by $-0.0324$ for LR, $+0.0428$ for SVM and $-0.0458$ for RF. The positive SVM estimate has a paired interval of $[-0.0039,0.0900]$. This leaves considerable uncertainty about the gain. Only the forest interval excludes zero, and its upper bound is close to zero. The estimates compare separately tuned pipelines.
 \subsection{Hyperparameter and Training Analysis}
