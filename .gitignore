@@ -18,3 +18,13 @@ results/published/**/*
 !results/published/**/*.md
 !results/published/**/*.txt
 *.part
+
+.review/
+deliverables/
+paper/main.aux
+paper/main.bbl
+paper/main.blg
+paper/main.out
+paper/main.log
+paper/main.pdf
+paper/figures/**/*.png

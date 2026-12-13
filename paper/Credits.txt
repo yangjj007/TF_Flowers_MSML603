@@ -1,0 +1,84 @@
+TF Flowers photographs, CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+Images resized, cropped or converted to feature views. Figure order is recorded below.
+F1 f00015 daisy/10555826524_423eb8bf71_n.jpg CC-BY by Maja Dumat - https://www.flickr.com/photos/blumenbiene/10555826524/
+F1 f00084 daisy/14354051035_1037b30421_n.jpg CC-BY by Rubén Díaz Caviedes - https://www.flickr.com/photos/59268554@N05/14354051035/
+F1 f00648 dandelion/10828951106_c3cd47983f.jpg CC-BY by James Gayaldo - https://www.flickr.com/photos/jamesgayaldophotography/10828951106/
+F1 f00716 dandelion/14093789753_f0f1acdb57.jpg CC-BY by John Tann - https://www.flickr.com/photos/31031835@N08/14093789753/
+F1 f01545 roses/12240165555_98625b1e88_n.jpg CC-BY by Jocelyn Kinghorn - https://www.flickr.com/photos/joceykinghorn/12240165555/
+F1 f01614 roses/15184419268_7230e9728e.jpg CC-BY by Micolo J - https://www.flickr.com/photos/robin1966/15184419268/
+F1 f02185 sunflowers/11881770944_22b4f2f8f6_n.jpg CC-BY by Jocelyn Kinghorn - https://www.flickr.com/photos/joceykinghorn/11881770944/
+F1 f02254 sunflowers/15042911059_b6153d94e7_n.jpg CC-BY by Mike Lewinski - https://www.flickr.com/photos/ikewinski/15042911059/
+F1 f02882 tulips/112650879_82adc2cc04_n.jpg CC-BY by liz west - https://www.flickr.com/photos/calliope/112650879/
+F1 f02951 tulips/1353748522_b9c630b162.jpg CC-BY by clpo13 - https://www.flickr.com/photos/clpo13/1353748522/
+F5 f00000 daisy/100080576_f52e8ee070_n.jpg CC-BY by mario - https://www.flickr.com/photos/64738468@N00/100080576/
+F5 f03657 tulips/924782410_94ed7913ca_m.jpg CC-BY by Zest-pk - https://www.flickr.com/photos/zest-pk/924782410/
+F5 f00006 daisy/1031799732_e7f4008c03.jpg CC-BY by Audrey - https://www.flickr.com/photos/audreyjm529/1031799732/
+F5 f03663 tulips/9947374414_fdf1d0861c_n.jpg CC-BY by RubyGoes - https://www.flickr.com/photos/rubygoes/9947374414/
+F5 f00075 daisy/14221848160_7f0a37c395.jpg CC-BY by DaveBleasdale - https://www.flickr.com/photos/sidelong/14221848160/
+F5 f03410 tulips/5043225469_0aa23f3c8f_n.jpg CC-BY by evilfoo - https://www.flickr.com/photos/evilfoo/5043225469/
+F5 f00054 daisy/1355787476_32e9f2a30b.jpg CC-BY by Audrey - https://www.flickr.com/photos/audreyjm529/1355787476/
+F5 f03646 tulips/8838354855_c474fc66a3_m.jpg CC-BY by Michael Button - https://www.flickr.com/photos/michaeljohnbutton/8838354855/
+S1 f00015 daisy/10555826524_423eb8bf71_n.jpg CC-BY by Maja Dumat - https://www.flickr.com/photos/blumenbiene/10555826524/
+S1 f00084 daisy/14354051035_1037b30421_n.jpg CC-BY by Rubén Díaz Caviedes - https://www.flickr.com/photos/59268554@N05/14354051035/
+S1 f00215 daisy/2479956481_8d1a9699be_n.jpg CC-BY by Audrey - https://www.flickr.com/photos/audreyjm529/2479956481/
+S1 f00316 daisy/3639009391_0f910681b7.jpg CC-BY by Stewart Black - https://www.flickr.com/photos/s2ublack/3639009391/
+S1 f00464 daisy/5459481183_18d2d49e44_m.jpg CC-BY by Kurtis Garbutt - https://www.flickr.com/photos/kjgarbutt/5459481183/
+S1 f00648 dandelion/10828951106_c3cd47983f.jpg CC-BY by James Gayaldo - https://www.flickr.com/photos/jamesgayaldophotography/10828951106/
+S1 f00716 dandelion/14093789753_f0f1acdb57.jpg CC-BY by John Tann - https://www.flickr.com/photos/31031835@N08/14093789753/
+S1 f00846 dandelion/17322195031_c2680809dc_m.jpg CC-BY by Eric.Ray - https://www.flickr.com/photos/12707238@N00/17322195031/
+S1 f00950 dandelion/2294126841_e478564e77_n.jpg CC-BY by Verónica Villa Agudelo - https://www.flickr.com/photos/verino77/2294126841/
+S1 f01096 dandelion/3562861685_8b8d747b4d.jpg CC-BY by Jeff Turner - https://www.flickr.com/photos/respres/3562861685/
+S1 f01545 roses/12240165555_98625b1e88_n.jpg CC-BY by Jocelyn Kinghorn - https://www.flickr.com/photos/joceykinghorn/12240165555/
+S1 f01614 roses/15184419268_7230e9728e.jpg CC-BY by Micolo J - https://www.flickr.com/photos/robin1966/15184419268/
+S1 f01743 roses/21346056089_e6f8074e5f_m.jpg CC-BY by stanze - https://www.flickr.com/photos/stanzebla/21346056089/
+S1 f01844 roses/3412874275_ca78ee024d_m.jpg CC-BY by Chanttel - https://www.flickr.com/photos/32947401@N08/3412874275/
+S1 f01993 roses/534228982_4afbcece9b_m.jpg CC-BY by ellhoisa - https://www.flickr.com/photos/51456203@N00/534228982/
+S1 f02185 sunflowers/11881770944_22b4f2f8f6_n.jpg CC-BY by Jocelyn Kinghorn - https://www.flickr.com/photos/joceykinghorn/11881770944/
+S1 f02254 sunflowers/15042911059_b6153d94e7_n.jpg CC-BY by Mike Lewinski - https://www.flickr.com/photos/ikewinski/15042911059/
+S1 f02382 sunflowers/210076535_80951bc5d5.jpg CC-BY by Phyllis Buchanan - https://www.flickr.com/photos/pgautier/210076535/
+S1 f02486 sunflowers/35477171_13cb52115c_n.jpg CC-BY by jim simonson - https://www.flickr.com/photos/rocketjim54/35477171/
+S1 f02633 sunflowers/5027895361_ace3b731e5_n.jpg CC-BY by Julian Fong - https://www.flickr.com/photos/levork/5027895361/
+S1 f02882 tulips/112650879_82adc2cc04_n.jpg CC-BY by liz west - https://www.flickr.com/photos/calliope/112650879/
+S1 f02951 tulips/1353748522_b9c630b162.jpg CC-BY by clpo13 - https://www.flickr.com/photos/clpo13/1353748522/
+S1 f03079 tulips/14487762578_baba13d16a_m.jpg CC-BY by Swallowtail Garden Seeds - https://www.flickr.com/photos/swallowtailgardenseeds/14487762578/
+S1 f03181 tulips/17199499591_67b64b21ed_m.jpg CC-BY by Tony Monblat - https://www.flickr.com/photos/128484499@N06/17199499591/
+S1 f03331 tulips/4353419275_79d3904074_n.jpg CC-BY by Manu - https://www.flickr.com/photos/seven_of9/4353419275/
+S2 excluded sunflowers/15066430311_fb57fa92b0_m.jpg CC-BY by Mike Mozart - https://www.flickr.com/photos/jeepersmedia/15066430311/
+S2 excluded sunflowers/14889392928_9742aed45b_m.jpg CC-BY by Mike Mozart - https://www.flickr.com/photos/jeepersmedia/14889392928/
+S2 excluded roses/15922772266_1167a06620.jpg CC-BY by ProFlowers - https://www.flickr.com/photos/proflowers/15922772266/
+S2 excluded tulips/15922772266_1167a06620.jpg CC-BY by ProFlowers - https://www.flickr.com/photos/proflowers/15922772266/
+S2 excluded daisy/10466290366_cc72e33532.jpg CC-BY by South African Tourism - https://www.flickr.com/photos/south-african-tourism/10466290366/
+S2 excluded daisy/10994032453_ac7f8d9e2e.jpg CC-BY by South African Tourism - https://www.flickr.com/photos/south-african-tourism/10994032453/
+S2 excluded tulips/5635347336_bc1400e939_n.jpg CC-BY by Scooter Lowrimore - https://www.flickr.com/photos/vesparado/5635347336/
+S2 excluded tulips/5700394524_dc6f8fa9cd_n.jpg CC-BY by Scooter Lowrimore - https://www.flickr.com/photos/vesparado/5700394524/
+S4 f00015 daisy/10555826524_423eb8bf71_n.jpg CC-BY by Maja Dumat - https://www.flickr.com/photos/blumenbiene/10555826524/
+S4 f03622 tulips/8713390684_041148dd3e_n.jpg CC-BY by PS-OV-ART Patty Sue O'Hair-Vicknair, Artist - https://www.flickr.com/photos/psovart/8713390684/
+S14 f00000 daisy/100080576_f52e8ee070_n.jpg CC-BY by mario - https://www.flickr.com/photos/64738468@N00/100080576/
+S14 f01195 dandelion/4633792226_80f89c89ec_m.jpg CC-BY by cloud2013 - https://www.flickr.com/photos/dennisredfield/4633792226/
+S14 f02479 sunflowers/3154932076_eff5c38231_n.jpg CC-BY by Rob and Stephanie Levy - https://www.flickr.com/photos/robandstephanielevy/3154932076/
+S14 f03657 tulips/924782410_94ed7913ca_m.jpg CC-BY by Zest-pk - https://www.flickr.com/photos/zest-pk/924782410/
+S14 f00006 daisy/1031799732_e7f4008c03.jpg CC-BY by Audrey - https://www.flickr.com/photos/audreyjm529/1031799732/
+S14 f01201 dandelion/4645161319_c308fc31ef_n.jpg CC-BY by Michael Gil - https://www.flickr.com/photos/msvg/4645161319/
+S14 f02324 sunflowers/1880606744_23e3dc4f6b_n.jpg CC-BY by John M. P. Knox - https://www.flickr.com/photos/jmpk/1880606744/
+S14 f03663 tulips/9947374414_fdf1d0861c_n.jpg CC-BY by RubyGoes - https://www.flickr.com/photos/rubygoes/9947374414/
+S14 f00075 daisy/14221848160_7f0a37c395.jpg CC-BY by DaveBleasdale - https://www.flickr.com/photos/sidelong/14221848160/
+S14 f01262 dandelion/5605093210_5fecb71c61.jpg CC-BY by Robert Couse-Baker - https://www.flickr.com/photos/29233640@N07/5605093210/
+S14 f02384 sunflowers/21349789961_18ba1af5b7_n.jpg CC-BY by r. nial bradshaw - https://www.flickr.com/photos/zionfiction/21349789961/
+S14 f03410 tulips/5043225469_0aa23f3c8f_n.jpg CC-BY by evilfoo - https://www.flickr.com/photos/evilfoo/5043225469/
+S14 f00054 daisy/1355787476_32e9f2a30b.jpg CC-BY by Audrey - https://www.flickr.com/photos/audreyjm529/1355787476/
+S14 f01418 dandelion/8181477_8cb77d2e0f_n.jpg CC-BY by Dawn Endico - https://www.flickr.com/photos/candiedwomanire/8181477/
+S14 f02840 sunflowers/9491955955_d0b2c83834.jpg CC-BY by David Prasad - https://www.flickr.com/photos/33671002@N00/9491955955/
+S14 f03646 tulips/8838354855_c474fc66a3_m.jpg CC-BY by Michael Button - https://www.flickr.com/photos/michaeljohnbutton/8838354855/
+S15 f00054 daisy/1355787476_32e9f2a30b.jpg CC-BY by Audrey - https://www.flickr.com/photos/audreyjm529/1355787476/
+S15 f00340 daisy/391364010_4b0942d400_m.jpg CC-BY by Anathea Utley - https://www.flickr.com/photos/anathea/391364010/
+S15 f00666 dandelion/129019877_8eea2978ca_m.jpg CC-BY by Kate Mereand-Sinha - https://www.flickr.com/photos/katmere/129019877/
+S15 f01167 dandelion/4574102507_70039c8b28.jpg CC-BY by [cipher] - https://www.flickr.com/photos/h4ck/4574102507/
+S15 f01423 dandelion/8223968_6b51555d2f_n.jpg CC-BY by Dawn Endico - https://www.flickr.com/photos/candiedwomanire/8223968/
+S15 f01786 roses/2550860627_998a4fc4c1.jpg CC-BY by Janine - https://www.flickr.com/photos/geishabot/2550860627/
+S15 f02203 sunflowers/13354458753_7b586f7c95_n.jpg CC-BY by themostinept - https://www.flickr.com/photos/46123010@N04/13354458753/
+S15 f02453 sunflowers/2807106374_f422b5f00c.jpg CC-BY by Holly Rowland - https://www.flickr.com/photos/holsro/2807106374/
+S15 f02928 tulips/133960364_d87f883c15_n.jpg CC-BY by Pawel Loj - https://www.flickr.com/photos/limaoscarjuliet/133960364/
+S15 f03161 tulips/16930121391_a4092ecf00_n.jpg CC-BY by Cayobo - https://www.flickr.com/photos/cayobo/16930121391/
+S15 f03382 tulips/4604238410_bcec9da4a0_n.jpg CC-BY by Manu - https://www.flickr.com/photos/seven_of9/4604238410/
+S15 f03646 tulips/8838354855_c474fc66a3_m.jpg CC-BY by Michael Button - https://www.flickr.com/photos/michaeljohnbutton/8838354855/
+F2 f00015 daisy/10555826524_423eb8bf71_n.jpg CC-BY by Maja Dumat - https://www.flickr.com/photos/blumenbiene/10555826524/

@@ -1,0 +1,11 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+Method & Dev. (s) & Test (s) & Fit (s) & Pred. (ms) & $\mu$s/image\\\midrule
+Majority & 0.00 & 0.00 & 0.0008 & 0.10 & 0.13\\
+LR / HSV & 17.98 & 4.40 & 0.0397 & 0.72 & 0.99\\
+SVM / HSV & 17.98 & 4.40 & 0.5122 & 115.46 & 157.30\\
+RF / HSV & 17.98 & 4.40 & 0.9490 & 32.68 & 44.52\\
+LR / Both & 24.85 & 6.09 & 1.3936 & 13.26 & 18.06\\
+SVM / Both & 24.85 & 6.09 & 7.2020 & 2252.92 & 3069.37\\
+RF / Both & 24.85 & 6.09 & 5.7640 & 34.54 & 47.05\\
+ResNet-18 & 5.06 & 1.15 & 1.7563 & 0.74 & 1.01\\
+\bottomrule\end{tabular*}

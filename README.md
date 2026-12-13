@@ -33,3 +33,21 @@ For a single-GPU run, expose the permitted device with CUDA_VISIBLE_DEVICES and 
 - Device information is recorded alongside feature extraction, final fit and prediction timings. Predict times cover prediction from prepared features. All binary and text files in the full ZIP are inventoried with SHA-256 digests.
 
 Start TensorBoard with tensorboard --logdir results/flowers-001/resnet/tensorboard. For the course archive, use python -m flowers course-package --archive data/flower_photos.tgz --output results/archives.
+
+## Paper and figures
+
+[Read the report and download the editable figures](https://github.com/yangjj007/TF_Flowers_MSML603/releases/tag/paper-v1). The eight-page report is followed by twelve supplementary pages. The [image credits](paper/Credits.txt) link the photographs to their authors and licenses. Page numbers in the standalone supplement follow the combined report.
+
+Extract the original H200 release archive under results/ and the TF Flowers archive under data/. The course ZIP includes the run, original TGZ and ImageNet weights. In that ZIP, start with the extraction command above. Use a fresh run ID for retraining.
+
+With Python 3.12 and compatible Torch and torchvision installed, run the following from the project root.
+
+    python -m pip install -r visualization/requirements.txt
+    python visualization/build.py
+    cd paper
+    pdflatex main.tex
+    bibtex main
+    pdflatex main.tex
+    pdflatex main.tex
+
+The build recomputes 10,000 paired group-bootstrap samples, four PCA projections, 20 figures, 13 tables and two editable PowerPoint diagrams. PCA uses the archived development embeddings. The Overleaf bundle includes precomputed PDF graphics. Select pdfLaTeX and main.tex.

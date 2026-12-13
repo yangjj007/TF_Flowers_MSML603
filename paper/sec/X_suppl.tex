@@ -1,0 +1,189 @@
+\clearpage
+\appendix
+\small
+\setlength{\parskip}{2pt}
+\captionsetup{font=footnotesize}
+\setlength{\medskipamount}{4pt}
+
+\label{suppstart}
+\setcounter{figure}{0}\setcounter{table}{0}\setcounter{equation}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thealgorithm}{S\arabic{algorithm}}\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\theHfigure}{supp.\arabic{figure}}\renewcommand{\theHtable}{supp.\arabic{table}}
+\renewcommand{\theHequation}{supp.\arabic{equation}}
+\begin{center}\large\textbf{\papertitle}\\[4pt]Supplementary Material\\[3pt]\small Junjie Yang \quad MSML603 \quad Fall 2026\end{center}
+\section{Dataset Curation and Data Splits}\label{data}
+\subsection{Dataset Overview}
+The TensorFlow archive assigns a single folder label to each photograph. A label may describe a single bloom, a cluster or a distant patch of flowers. Figure~\ref{fig:appendix/S1} samples each category at the same five offsets in the sorted development manifest. The sample preserves changes in distance and lighting that a gallery of centered blooms would obscure.
+\pic{appendix/S1}{1}{8.9}{\textbf{Variation within the five categories.} Each column follows one class. Display crops preserve the center of each photograph. The experiment reads the original files. See the \credits{} for authors, source links and case identifiers.}
+\tbl{S1}{\textbf{Cleaning audit.} Counts refer to photographs. The development and test columns partition the retained set.}
+All 3,670 photographs decoded successfully and had recognized labels. Dandelion supplied 898 examples, compared with 633 daisies. This difference motivates reporting macro-F1 alongside accuracy. The archive supplies author and license information, but gives limited information about camera settings or the sampling of locations.
+
+\clearpage
+\subsection{Duplicate Detection and Data Cleaning}
+After correcting EXIF orientation, we hashed each RGB array together with its dimensions. This check can match identical decoded images with different metadata. We kept one representative for each of two redundant sunflower pairs. The identical vase photograph labeled both rose and tulip posed a different problem. Choosing either folder would impose a label without independent evidence, so we excluded both copies.
+\pic{appendix/S2}{1}{4.4}{\textbf{Two exact matches and two candidate pairs.} The vase has conflicting labels. The last pair illustrates a change in color with little change in spatial structure.}
+For each remaining image we resized a grayscale copy to $32\times32$ and computed an orthonormal discrete cosine transform. We removed the DC term from its upper-left $8\times8$ block and thresholded the other 63 coefficients at their median. An edge joins two images if
+\begin{equation}
+d_H(b_i,b_j)=\sum_{k=1}^{63}\mathbf{1}[b_{ik}\ne b_{jk}]\leq 6.
+\end{equation}
+The 21 edges formed 20 non-singleton connected components. Grouping is conservative. A match restricts the split and does not establish that the two photographs are identical.
+\subsection{Group-Aware Data Partitioning}
+Of five outer candidates we minimized the absolute deviation from 20\% overall plus the mean absolute deviation from 20\% within classes. We then generated five new folds on the development set. The outer and inner seeds were 42 and 43, respectively.
+\pic{appendix/S3}{.94}{2.85}{\textbf{Partition membership.} Each row reserves a different validation fold. The final column stays locked throughout selection.}
+\tbl{S2}{\textbf{Validation support.} Each development image appears in exactly one row.}
+
+\clearpage
+\section{Feature Representations}\label{features}
+\subsection{HSV Color Histograms}
+The handcrafted branch uses a bilinear resize to $128\times128$ RGB pixels. We map hue, saturation and value to $[0,1]$ and count pixels in 16 equal bins per channel. Dividing by the number of pixels gives three unit-mass distributions. The descriptor discards both pixel locations and the correspondence between channels. A red flower in green foliage can therefore resemble a different arrangement with similar color proportions.
+\pic{appendix/S4}{1}{6.45}{\textbf{Two paths from the same input.} The grayscale gradients capture local edge orientation. Blue, orange and purple trace the hue, saturation and value marginals.}
+\subsection{Histogram of Oriented Gradients}
+Each $16\times16$ cell accumulates gradient magnitude over nine unsigned orientation bins. Neighboring $2\times2$ groups of cells form blocks that advance by one cell. L2-Hys normalizes, clips and renormalizes the block histogram. With eight cells along each image axis, this gives
+\begin{equation}
+d_{\mathrm{HOG}}=(8-2+1)^2\cdot2^2\cdot9=1{,}764.
+\end{equation}
+Edges from stems, buildings and leaves enter the same grid as the petals. The gradient view in Figure~\ref{fig:appendix/S4} makes this coupling visible.
+\subsection{Feature Concatenation}
+We append HOG to the three histograms in a fixed order. The resulting vector contains 1,812 coordinates. For logistic regression and SVM, each training fold supplies its own coordinate means and scales. The forest receives the unstandardized vectors.
+\tbl{S3}{\textbf{Feature construction.} HOG alone appears in the representation study. The classification experiment compares HSV with the concatenated representation.}
+
+\clearpage
+\subsection{Pretrained Visual Representations}
+The transfer branch uses the ImageNet-1K V1 checkpoint of ResNet-18. Its preprocessing pipeline resizes the shorter edge to 256 pixels and center-crops a $224\times224$ window. Channel means are $(0.485,0.456,0.406)$ and standard deviations are $(0.229,0.224,0.225)$. The crop can exclude peripheral flowers that remain visible after the full-frame resize in the handcrafted branch.
+We remove the original output layer and freeze all convolutional weights and batch-normalization statistics. Global average pooling yields $z\in\mathbb{R}^{512}$. The trainable part consists of a matrix $W$ and a bias $b$,
+\begin{equation}
+p(y=c\mid z)=\frac{\exp(w_c^\top z+b_c)}{\sum_{k=1}^5\exp(w_k^\top z+b_k)},\qquad
+|W|+|b|=5(512+1)=2{,}565.
+\end{equation}
+We cache the vectors once per partition. No transform fitted to the test images enters training.
+\pic{appendix/S5}{1}{7.4}{\textbf{Principal components of development features.} All panels contain the same 2,932 photographs, colored by class. Each panel uses its own centered, unscaled feature matrix and independently fitted projection.}
+\paragraph{What the projections capture.}
+The first two components explain 32.5\% of HSV variance, 11.7\% of HOG variance, 11.4\% of the combined variance and 16.6\% of the ResNet variance. The higher fraction for HSV does not imply a better classifier. PCA seeks directions of high variance without using class labels. Substantial overlap in projection can coexist with informative directions in the remaining coordinates. We used randomized SVD with seed 42 for this diagnostic only.
+
+\section{Detailed Algorithms and Hyperparameters}\label{alg}
+\subsection{Classification Models}
+The majority rule predicts the modal training label. Multinomial logistic regression fits linear class scores by penalized cross-entropy. Its inverse penalty strength $C$ controls shrinkage. The SVM fits pairwise margins under the kernel
+\begin{equation}
+K(x,x')=\exp(-\gamma\|x-x'\|^2),\quad \gamma=[d\,\mathrm{Var}(X_{\rm train})]^{-1}.
+\end{equation}
+Here $d$ is the input dimension and $X_{\rm train}$ denotes the scaled training matrix. The forest averages class probabilities across trees fitted on bootstrap samples with random feature subsets. Tree depth constrains the number of successive splits. The linear probe uses the softmax model in Appendix~B.
+\clearpage
+\subsection{Hyperparameter Selection}
+We rank candidates within each model and representation by the unweighted mean of five validation macro-F1 scores. Exact ties favor the first configuration in the recorded order. The majority rule contributes five fits. The two feature sets, three classifiers, three settings per classifier and five folds contribute another 90.
+\tbl{S4}{\textbf{Search space.} The forest search varies maximum depth. The head uses learning rate $10^{-3}$ and weight decay $10^{-4}$.}
+\tbl{S5}{\textbf{Selected configurations.} Both handcrafted representations use the same candidate grids. The probe has a separate epoch search.}
+\subsection{Training and Evaluation Protocol}
+\noindent\begin{minipage}[t]{.485\linewidth}
+\begin{algorithm}[H]\footnotesize
+\caption{Group-aware selection}
+\begin{algorithmic}[1]
+\Require Five folds $D_j$, test set $T$, grid $\Theta$
+\For{each $\theta\in\Theta$ and fold $j$}
+\State Fit transforms and classifier on $\bigcup_{k\ne j} D_k$.
+\State Predict on $D_j$ and log scores, time and warnings.
+\EndFor
+\State Rank by mean validation macro-F1.
+\State Refit the winner on all development rows.
+\State Predict on $T$ and save model and scores.
+\end{algorithmic}\end{algorithm}
+\end{minipage}\hfill
+\begin{minipage}[t]{.485\linewidth}
+\begin{algorithm}[H]\footnotesize
+\caption{Frozen linear probe}
+\begin{algorithmic}[1]
+\State Cache development vectors in eval mode.
+\For{$j=1,\ldots,5$}
+\State Initialize a new head with seed $42+j$.
+\For{$e=1,\ldots,15$}
+\State Shuffle rows and update with AdamW.
+\State Log metrics and validation predictions.
+\EndFor
+\EndFor
+\State Select the earliest best mean F1 epoch.
+\State Refit from seed 42, encode and score $T$.
+\end{algorithmic}\end{algorithm}
+\end{minipage}
+
+
+\subsection{Implementation Details}
+\tbl{S6}{\textbf{Training environment.} Exact build strings and source digests appear in the archived configuration files.}
+PyTorch used physical GPU zero and four image loaders.
+SVM scores are decision values. Other classifiers save probabilities. Undefined F1 terms count as zero. Fold dispersion is the sample standard deviation.
+\clearpage
+\section{Extended Quantitative Results}\label{extended}
+\subsection{Complete Classification Results}
+\tbl{S7}{\textbf{Training, validation and test performance in percent.} Train and CV columns summarize the five folds at the selected setting. F1 denotes macro-F1. Both denotes HSV with HOG.}
+The largest change in training fit occurs for logistic regression. Adding HOG raises training accuracy from 50.34\% to 99.71\%, while validation accuracy rises by only 1.19 points. The flexible linear fit therefore explains almost every training label without a comparable gain on held-out folds. Both forests also approach perfect training accuracy.
+\subsection{Hyperparameter Sensitivity}
+\pic{appendix/S6}{1}{4.65}{\textbf{Validation accuracy under each configuration.} Circles show HSV and squares show HSV with HOG. Bars represent one sample standard deviation. Full denotes unrestricted depth.}
+The combined SVM is sensitive to $C$. Its validation macro-F1 climbs from 0.2630 to 0.5315 between $C=0.1$ and $1$, then reaches 0.5530 at $10$. The HSV model changes by less than 0.001 over the last step. The depth-10 combined forest leads unrestricted depth by just 0.0008 in mean validation macro-F1.
+\pic{appendix/S7}{1}{4.15}{\textbf{Five validation scores per selected setting.} Within a method, the five blue points run from fold one to five. Orange segments show their mean. The same folds are reused throughout.}
+The fold scores reuse overlapping training sets. Their spread describes sensitivity to the partition and does not constitute a confidence interval for independent replications.
+
+\clearpage
+\subsection{Feature Ablation}
+At fixed $C=10$, the SVM improves by 0.0412 in mean validation macro-F1 with HOG. At $C=0.1$ the direction reverses, with a loss of 0.1119. For logistic regression, holding $C=10$ changes the mean from 0.4606 to 0.4537, whereas retuning selects $C=0.1$ for the combined vector and produces 0.4696. The test comparisons below estimate the difference between separately tuned pipelines.
+\subsection{Statistical Reliability}\label{uncertainty}
+Following the bootstrap principle \citep{boot}, we sampled 729 test groups with replacement 10,000 times using a NumPy generator seeded at 42. Each sampled group contributes all its images with its sampled multiplicity. In each replicate the eight methods receive identical weights. We recompute macro-F1 from the weighted confusion counts and take the difference within the replicate before computing percentiles.
+\tbl{S8}{\textbf{Paired cluster bootstrap.} Point estimates use all 734 test images. The last four rows refer to differences on the original zero-to-one scale.}
+\pic{appendix/S8}{.97}{4.1}{\textbf{Differences on the same test groups.} Orange points mark observed differences. Blue segments span the central 95\% of bootstrap estimates. The reference at zero denotes equal scores.}
+The interval for the forest ends just below zero. The intervals for logistic regression and the SVM include zero. These are exploratory pointwise intervals conditional on the fitted models. They do not include uncertainty from retraining, selecting another partition or varying the pretraining data. No adjustment was made for multiple comparisons.
+
+\clearpage
+\section{Training Dynamics and Computational Efficiency}\label{time}
+\subsection{Training Dynamics}
+\pic{appendix/S9}{1}{5.15}{\textbf{Linear-head optimization.} Curves show means and shaded areas show one standard deviation over folds. The vertical line identifies the common refit duration.}
+The head reaches mean validation macro-F1 of 0.8110 after one epoch and 0.8789 after five. Most of the improvement therefore occurs while the head first adapts to the frozen coordinates. Training scores continue to rise as the validation curve flattens.
+\subsection{Epoch Selection}
+Epoch 12 reaches 0.891002, compared with 0.890996 at epoch 11. The difference is about six millionths, well below the variation across folds. Applying the prescribed rule gives 12 epochs. The data support a plateau near this point and offer little evidence for a uniquely favorable duration.
+\subsection{Computational Efficiency}
+\pic{appendix/S10}{1}{5.3}{\textbf{Components of runtime.} Feature time includes decoding. The fit and prediction axes use logarithmic scales. The majority rule consumes no image features.}
+The peak allocated memory recorded during optimization was 120.12 MiB. This is a PyTorch allocation counter during head training, not a measurement of whole-device memory or peak encoder extraction. The run recorded 75 fold epochs and 12 refit epochs. We log cross-entropy on the complete training partition after each epoch separately from the average minibatch loss during optimization.
+
+\clearpage
+\tbl{S9}{\textbf{Runtime by stage.} Dev. and Test refer to feature extraction. Fit uses all development images, and Pred. covers predictions on 734 prepared vectors. The last column divides prediction time by 734.}
+\pic{appendix/S11}{1}{6.2}{\textbf{Observed accuracy--cost trade-off.} The vertical axis measures macro-F1. The horizontal axis adds test feature extraction and prediction, divided by sample count. Green denotes the GPU pipeline.}
+\paragraph{Feature reuse.}
+Extracting color histograms for the development set took 17.98 seconds, including image decoding. Adding HOG and concatenating the vectors increased this to 24.85 seconds. These quantities describe the cost of constructing each representation once. All classifiers drawing on the same representation reused the resulting matrix.
+\paragraph{Training and prediction.}
+On cached combined features, SVM prediction required 2.253 seconds for the test set. The corresponding forest took 34.54 milliseconds. Once image processing is included, the gap narrows because both share 6.09 seconds of test feature construction. For the linear probe, encoding took 1.15 seconds and prediction on the prepared vectors took under one millisecond.
+\paragraph{Scope of the timing comparison.}
+These are wall-clock observations from a shared machine. The GPU measurements synchronize around the timed stage. Head fitting excludes the cost of acquiring and pretraining the encoder. The experiment measures batch throughput, and the normalized times should not be interpreted as interactive single-image latencies. A deployment study would repeat measurements at fixed batch sizes on matched devices and report their dispersion.
+
+\clearpage
+\section{Class-Level and Qualitative Error Analysis}\label{errors}
+\subsection{Class-Wise Performance}
+\tbl{S10}{\textbf{Precision / recall / F1 in percent.} Supports in column order are 128, 180, 128, 139 and 159. Zero denotes an undefined or zero score.}
+The combined forest improves daisy precision from 58\% to 63\% but reduces recall from 48\% to 27\%. This change is easy to miss when reading only overall accuracy. The probe has its lowest recall on tulips and highest recall on roses.
+\subsection{Confusion Patterns}
+\pic{appendix/S12}{1}{7.4}{\textbf{All test confusion matrices.} Rows give true classes and columns give predictions. Values are rounded percentages within each row. Da, Dn, Ro, Su and Tu follow the column order of Table~\ref{tab:S10}.}
+The majority rule predicts dandelion throughout. With HSV the forest assigns 39 daisies to dandelion, or 30.5\% of all daisies. Its 36 rose-to-tulip errors represent 28.1\% of roses. The probe makes eight errors in that direction but still assigns 15 tulips to rose. Direction matters because each row has its own denominator.
+
+\clearpage
+\pic{appendix/S13}{.96}{6}{\textbf{Per-class F1 on a common scale.} Each row contributes five terms of equal weight to the reported macro-F1.}
+\subsection{Qualitative Comparisons}
+\pic{appendix/S14}{.98}{10.9}{\textbf{Paired outcomes.} Each title identifies the image and its true class. RF uses HSV and RN denotes the probe. Rows show both correct, only RN correct, only RF correct and both wrong. Green denotes a correct prediction.}
+The two models agree on 385 correct cases and both miss 55. The probe alone is correct on 270, compared with 24 for the forest alone. For each row we took four evenly spaced positions in the corresponding list of sorted test identifiers. This gallery deliberately balances the four outcomes. Their frequencies in the gallery therefore differ from the test frequencies.
+
+\clearpage
+\subsection{Failure Cases}
+\pic{appendix/S15}{1}{6.8}{\textbf{Errors of the linear probe.} Each label reads from ground truth to prediction. Twelve examples span the ordered list of 79 mistakes. The sample identifiers link to the original images through the manifest.}
+In f00054 a droplet fills the pink crop. In f03161 an orange tulip interior hides the outer contour. At the other extreme, yellow flowers in f00666 sit between paving stones. In f02384 a car shares the scene with sunflowers. The ragged pink petals of f03382 overlap and the probe predicts rose. These observations suggest testing localized crops. They cannot identify the pixels responsible for any one decision.
+\paragraph{Image provenance.}
+TF Flowers photographs in Figures 1, 2, 5, S1, S2, S4, S14 and S15 are \href{https://creativecommons.org/licenses/by/2.0/}{CC BY 2.0}. The \credits{} identify each author, original Flickr source and derivative view.
+\section{Reproducibility and Additional Details}\label{repro}
+Use the \repo{} (training commit \texttt{62f2a7d}) and the \href{https://github.com/yangjj007/TF_Flowers_MSML603/releases/tag/experiment-h200-20261212-01}{archived run}. Install dependencies from the README with Python 3.12. Save the \href{https://storage.googleapis.com/download.tensorflow.org/example_images/flower_photos.tgz}{dataset} and \href{https://download.pytorch.org/models/resnet18-f37072fd.pth}{checkpoint} at the paths below. The portable example uses CPU. The worker script selects GPU zero.
+\begingroup\footnotesize
+\begin{verbatim}
+python -m flowers extract --archive data/flower_photos.tgz --destination data
+python -m flowers prepare --data-root data/flower_photos --run-id repeat \
+    --archive data/flower_photos.tgz
+python -m flowers classic --data-root data/flower_photos --run-id repeat
+python -m flowers resnet --data-root data/flower_photos --run-id repeat \
+    --weights assets/resnet18-f37072fd.pth --device cpu
+python -m flowers package --run-id repeat
+\end{verbatim}
+\endgroup
+Extract \texttt{h200-20261212-01} under \texttt{results/}. Run \texttt{python visualization/build.py}, then compile \texttt{paper/main.tex} with pdfLaTeX and BibTeX. The archive SHA-256 is\\
+{\footnotesize\ttfamily 313fa9f10f1b0b1601c4dd0532442f2a1b7c8d76719354557f6d2d8b83aa62b5}.

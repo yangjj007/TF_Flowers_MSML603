@@ -1,0 +1,8 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+Model & Search & Fixed settings\\\midrule
+Majority & None & Most frequent class\\
+Logistic & $C\in\{0.1,1,10\}$ & L2, 2,000 iterations max.\\
+SVM & $C\in\{0.1,1,10\}$ & RBF, $\gamma$ set by scale\\
+Forest & 5, 10, unlimited & 200 trees, leaf minimum 1\\
+Linear head & Epochs 1 to 15 & AdamW, batch 64\\
+\bottomrule\end{tabular*}

@@ -1,0 +1,25 @@
+\usepackage[authoryear,round]{natbib}
+\usepackage{algorithm,algpseudocode}
+\usepackage[colorlinks=true,allcolors=RoyalBlue]{hyperref}
+\hypersetup{pdfauthor={Junjie Yang},pdftitle={Revisiting Flower Image Classification with Handcrafted Features and Transfer Learning}}
+\newcommand{\papertitle}{Revisiting Flower Image Classification with Handcrafted Features and Transfer Learning}
+\title{\papertitle}
+\author{Junjie Yang}
+\affil{University of Maryland, College Park \quad MSML603, Fall 2026}
+\renewcommand{\Affilfont}{\normalfont\small}
+\renewcommand{\absfont}{\normalfont\fontsize{11}{13.2}\selectfont}
+\fancypagestyle{firststyle}{\fancyhf{}\fancyhead[L]{\footerfont MSML603 \quad Principles of Machine Learning}\fancyhead[R]{\footerfont Fall 2026}\fancyfoot[R]{\footerfont\thepage}}
+\fancyhead[C]{\footerfont Revisiting Flower Image Classification with Handcrafted Features and Transfer Learning}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\bibsep}{3pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\pic}[4]{\par\medskip\begin{minipage}{\linewidth}\centering
+\includegraphics[width=#2\linewidth,height=#3cm,keepaspectratio]{figures/#1.pdf}
+\captionof{figure}{#4}\label{fig:#1}\end{minipage}\par\medskip}
+\newcommand{\tbl}[2]{\par\medskip\begin{minipage}{\linewidth}\centering
+\captionof{table}{#2}\label{tab:#1}\footnotesize\renewcommand{\arraystretch}{1.12}\input{tables/#1}\end{minipage}\par\medskip}
+\newcommand{\repo}{\href{https://github.com/yangjj007/TF_Flowers_MSML603}{project repository}}
+\newcommand{\credits}{\href{https://github.com/yangjj007/TF_Flowers_MSML603/blob/main/paper/Credits.txt}{photographer credits}}

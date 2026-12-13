@@ -1,0 +1,9 @@
+\clearpage
+\pic{F2}{1}{6.25}{\textbf{Two routes to five-class predictions.} The upper branch uses normalized HSV histograms alone or concatenated with HOG. The lower branch caches frozen ImageNet features. Each branch selects its configuration on the same development folds. A majority rule supplies a reference score.}
+\tbl{T1}{\textbf{Photographs by class.} Development and test counts follow cleaning. The five validation folds partition the development row.}
+\subsection{Handcrafted Feature Representations}
+We resize each image to $128\times128$ pixels and compute a 16-bin histogram for each of hue, saturation and value. The three normalized histograms yield a 48-dimensional vector $h$. A second descriptor concatenates $h$ with the 1,764-dimensional HOG vector $g$ from the grayscale image. The resulting $[h;g]$ preserves local edge information but also encodes background structure. Appendix~\ref{features} visualizes each transformation.
+\subsection{Classification Models}
+Logistic regression (LR) estimates a score for each class as a linear function of the input. An RBF SVM compares examples through their scaled squared distances. A 200-tree forest partitions the coordinates through successive threshold tests. For LR and SVM we estimate the mean and scale of each feature inside the training fold. The forest uses the original values. The baseline always predicts the most frequent training category.
+\subsection{Frozen-Backbone Transfer Learning}
+Following the lower branch of Figure~\ref{fig:F2}, we remove the ImageNet output layer from ResNet-18. We freeze the encoder and keep batch normalization in evaluation mode. A linear layer maps each pooled 512-dimensional vector to five class scores. Only 2,565 parameters receive updates. The fixed transform uses a $224\times224$ center crop, so the comparison also reflects differences in framing and resolution.

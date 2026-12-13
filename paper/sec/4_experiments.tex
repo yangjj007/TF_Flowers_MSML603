@@ -1,0 +1,26 @@
+\clearpage
+\section{Experiments}
+\subsection{Experimental Setup}
+\paragraph{Partitions and selection.}
+We reserve 734 photographs for testing and perform five-fold stratified group cross-validation on the remaining 2,932. Each group appears in one partition and one validation fold if assigned to development. All methods reuse these assignments. We rank configurations by the average of the five validation macro-F1 scores. For class $c$, let $P_c$ and $R_c$ denote precision and recall. We compute
+\begin{equation}
+\mathrm{Macro\text{-}F1}=\frac{1}{5}\sum_{c=1}^{5}\frac{2P_cR_c}{P_c+R_c},
+\end{equation}
+with zero for undefined terms. This gives the least frequent category the same weight as the most frequent one. Accuracy measures the overall fraction of correct predictions.
+\paragraph{Implementation.}
+We use scikit-image and scikit-learn for the handcrafted pipelines \citep{ski,sklearn}. The probe uses PyTorch \citep{torch} and AdamW \citep{adamw} with learning rate $10^{-3}$ and batches of 64. We select a common epoch from 15 candidates, initialize a new head and refit on all development images. The traditional models follow the same selection and refitting protocol. Appendix~\ref{alg} specifies the grids and algorithms.
+\subsection{Main Results}
+\tbl{T2}{\textbf{Classification performance (\%).} CV entries give mean $\pm$ sample standard deviation across five folds. F1 denotes macro-F1. Both denotes HSV with HOG. Bold marks the strongest handcrafted and overall test scores.}
+The ranking changes with the feature representation. With HSV, RF leads the SVM by 4.91 macro-F1 points on the test set. With both descriptors, the SVM leads RF by 3.95 points. The two strongest handcrafted pipelines are close. The HSV forest correctly classifies 409 images, only three more than the combined SVM.
+
+The probe correctly classifies 655 images. The resulting 33.52 percentage point accuracy gap over the HSV forest corresponds to 246 additional correct decisions. Its macro-F1 advantage is 0.3412, with a paired 95\% bootstrap interval of $[0.3017,0.3810]$ (Appendix~\ref{uncertainty}).
+\clearpage
+\subsection{Feature Ablation}
+\pic{F3}{.96}{7.6}{\textbf{Descriptor and parameter effects.} Panel (a) pairs test macro-F1 scores within each classifier. Panels (b)--(d) show validation macro-F1 with one standard deviation across folds. Blue circles denote HSV and orange squares add HOG.}
+Adding HOG changes test macro-F1 by $-0.0324$ for LR, $+0.0428$ for SVM and $-0.0458$ for RF. The positive SVM estimate has a paired interval of $[-0.0039,0.0900]$. This leaves considerable uncertainty about the gain. Only the forest interval excludes zero, and its upper bound is close to zero. The estimates compare separately tuned pipelines.
+\subsection{Hyperparameter and Training Analysis}
+The SVM curves in Figure~\ref{fig:F3} explain why a default configuration could give a different conclusion. At $C=0.1$, adding gradients reduces mean validation macro-F1 by 0.1119. At $C=10$ it improves the same score by 0.0412. For LR the combined representation increases training accuracy by almost 50 points, yet validation accuracy changes little. This gap suggests that many new coordinates help fit idiosyncrasies of the training images.
+
+The probe reaches mean validation macro-F1 of 0.8789 by epoch five. The maximum occurs at epoch 12, with epoch 11 within 0.00001. We follow the selection rule and use 12 epochs. The small margin indicates that most of the benefit was already present before the selected epoch.
+\subsection{Computational Efficiency}
+The strongest handcrafted models differ sharply in prediction cost. On prepared test vectors, the combined SVM takes 2.25 seconds, compared with 0.033 seconds for the HSV forest. Feature extraction accounts for most of the latter pipeline's elapsed time. Table~\ref{tab:T3} separates this shared work from fitting and prediction.

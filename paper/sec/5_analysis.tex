@@ -1,0 +1,17 @@
+\clearpage
+\tbl{T3}{\textbf{Measured wall time.} Feature extraction covers 2,932 development images. Prediction covers 734 prepared test vectors. The last row uses a single H200. All other rows use CPU computation.}
+The probe requires 5.06 seconds to encode the development images and 1.76 seconds to optimize its final head. These timings exclude ImageNet training. Caching makes repeated head fits inexpensive. Hardware and preprocessing differ across branches, so the timings describe our run and do not establish a hardware-independent speed ranking. Appendix~\ref{time} gives the test extraction costs.
+\section{Further Analysis}
+\subsection{Class-Level Confusion}
+\pic{F4}{1}{5.25}{\textbf{Learning and class-specific errors.} Panel (a) shows fold means and one standard deviation with the selected epoch marked. Panels (b) and (c) show percentages by true row and predicted column in the order daisy, dandelion, rose, sunflower and tulip.}
+The forest assigns 39 of 128 daisies to dandelion and 36 of 128 roses to tulip. These are its two most frequent directed errors. The first pair shares many pale or yellow-centered appearances. For the second pair, saturated petals can dominate the histogram even when flower contours differ.
+
+The probe improves F1 for all five classes. Its lowest class F1 is 0.85 for tulips, which it assigns to roses 15 times. It also assigns eight roses to tulips. The persistence of this pair across representations motivates a closer look at the images. Appendix~\ref{errors} reports all confusion matrices and directional counts for the main comparisons.
+\clearpage
+\subsection{Qualitative Analysis}
+\pic{F5}{1}{7.2}{\textbf{Paired test predictions.} Titles identify the sample and ground truth. RF denotes the HSV forest and RN the probe. Green marks correct predictions. Rows read from left to right, with two examples per paired outcome.}
+An image can challenge a descriptor in several ways. In f00006 the pink daisy has a conspicuous radial structure. The forest predicts rose and the probe predicts daisy. In f00075, trees and sky occupy much of a scene labeled daisy. The forest is correct and the probe predicts tulip. For f00054, a water droplet and pink petal surfaces fill the image. Both models predict rose. The full set of paired outcomes includes 24 cases in which only the forest is correct, so the probe does not subsume every decision of the simpler model.
+\subsection{Limitations}
+The experiment covers five categories from one collection. We cannot estimate how performance changes across cameras, regions or seasons from these labels. Grouping reduces the risk of matching images across partitions but a perceptual hash can miss different views of the same subject. The bootstrap describes one held-out partition with fixed fitted models. A repeated group split would also measure variation in training and selection.
+
+The transfer comparison changes the training history, input resolution and field of view together. Separating these effects would require a matched crop experiment and a control encoder trained without ImageNet supervision. The examples in Figure~\ref{fig:F5} identify plausible sources of error but do not reveal which pixels caused a decision.

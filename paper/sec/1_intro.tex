@@ -1,0 +1,8 @@
+\section{Introduction}
+A yellow flower photographed from above may occupy most of the frame. In a garden view, the same species may contribute only a few pixels against foliage. A color histogram measures both images consistently, yet the quantity it measures changes with the framing. It can describe the flower in the first image and mostly the garden in the second.
+
+This ambiguity motivates a comparison between two ways of adding spatial information. The first augments color with local gradient orientations. The second uses a representation learned from a large collection of labeled images. The first comparison can hold the classifier family fixed. The second introduces external supervision and changes the input transform, so it addresses a separate question about transfer.
+
+We study five categories in TF Flowers \citep{tf}. We ask which traditional classifier performs best at fixed features, whether gradients improve color-based classification, and which categories are most frequently confused. A fourth question extends the original study to a frozen ResNet-18. How many of the errors made by the strongest handcrafted pipeline can a linear classifier on pretrained features recover?
+
+The results depend on the classifier. The best HSV forest retains an advantage over its augmented counterpart, while the SVM gains from gradients in the observed test sample. The transfer comparison produces a larger and more consistent difference across classes. We use paired predictions to examine where the two systems disagree.

@@ -1,0 +1,14 @@
+\clearpage
+\pic{F1}{1}{5.1}{\textbf{Five categories under changing visual conditions.} The daisy column moves from a field to a single flower center. The two roses differ in color and scale, while yellow recurs across classes. Images are development examples from TF Flowers. See the \credits.}
+\section{Related Work}
+\paragraph{Handcrafted visual representations.}
+Color indexing summarizes how much of an image belongs to each region of color space \citep{color}. This global description tolerates changes in location. Histograms of oriented gradients (HOG) instead retain the arrangement of local edge directions \citep{hog}. The object alignment that makes local cells informative can vary widely across flower photographs. Figure~\ref{fig:F1} illustrates why the two descriptors may respond differently to a close view and a field scene.
+
+\paragraph{Classical image classification.}
+A linear classifier tests how far the representation itself separates categories. A kernel support vector machine (SVM) places a nonlinear boundary in the original coordinates \citep{svm}. Random forests (RF) aggregate decisions across randomized trees \citep{rf}. Comparing these models under the same folds makes it possible to study interactions between a feature and a decision rule.
+
+\paragraph{Transfer learning and linear probing.}
+ImageNet provides supervision across a broad set of visual categories \citep{image}. Residual networks learn a hierarchy of image features through stacks of residual blocks \citep{res}. Prior work has shown that features learned for one classification problem can transfer to another \citep{transfer}. Freezing the encoder gives a direct test of how much class information a linear readout can recover from those features.
+\section{Methodology}
+\subsection{Dataset and Preprocessing}
+TF Flowers supplies 3,670 RGB photographs of variable dimensions. The collection includes gardens, close-ups and arrangements. It offers a manageable setting in which color and shape cues can disagree. We retain the original five labels. We exclude two redundant copies and two identical images with conflicting labels. Appendix~\ref{data} documents the exclusions and the 20 groups of potential near duplicates.

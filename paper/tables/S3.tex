@@ -1,0 +1,7 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Descriptor & Input & Spatial support & Dimension\\\midrule
+HSV & RGB to HSV & Global, 16 bins per channel & 48\\
+HOG & Gray & 7 by 7 overlapping blocks & 1,764\\
+Both & RGB & Concatenation & 1,812\\
+ResNet-18 & RGB & Global average pooling & 512\\
+\bottomrule\end{tabular*}
